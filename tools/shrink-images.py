@@ -67,7 +67,7 @@ def shrink(path):
 
 
 def main():
-    targets = [Path(a) for a in sys.argv[1:]] or [Path("assets/images")]
+    targets = [Path(a) for a in sys.argv[1:]] or [Path("assets/")]
     files = []
     for t in targets:
         if t.is_dir():
