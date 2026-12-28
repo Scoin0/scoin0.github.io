@@ -1,0 +1,56 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+description: Browse posts by topic.
+---
+<div class="kicker">TAGS</div>
+<h1>Browse by tag</h1>
+<p class="lede">Pick a topic to see just those posts.</p>
+
+{% assign sorted_tags = site.tags | sort %}
+
+{% if sorted_tags.size == 0 %}
+<p>No tags yet. Add a line like <code>tags: [notes]</code> to the top of a post.</p>
+{% endif %}
+
+<div class="tagbar" id="tagbar">
+    {% for tag in sorted_tags %}
+    <a class="btn btn-sm" href="#{{ tag[0] | slugify }}" data-tag="{{ tag[0] | slugify }}">{{ tag[0] }}<span class="count">{{ tag[1].size }}</span></a>
+    {% endfor %}
+</div>
+
+<p class="more" id="showall" hidden><a class="btn btn-sm" href="{{ '/tags/' | relative_url }}">Show all tags</a></p>
+
+{% for tag in sorted_tags %}
+<section class="tag-section" id="{{ tag[0] | slugify }}">
+    <h2 class="year">{{ tag[0] }} <span class="count">&middot; {{ tag[1].size }}</span></h2>
+    <ul class="archive">
+        {% for post in tag[1] %}
+        <li>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <span>{{ post.date | date: "%b %-d, %Y" }}</span>
+            {% if post.description %}<p class="blurb">{{ post.description }}</p>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endfor %}
+
+<script>
+    // Click a tag to see only its posts. Without JavaScript every tag stays visible and the link just jumps down.
+    (function () {
+        var sections = [].slice.call(document.querySelectorAll('.tag-section'));
+        var pills = [].slice.call(document.querySelectorAll('#tagbar a'));
+        var showAll = document.getElementById('showall');
+        function apply() {
+            var id = decodeURIComponent(location.hash.slice(1));
+            var match = sections.some(function (s) { return s.id === id; });
+            sections.forEach(function (s) { s.hidden = match && s.id !== id; });
+            pills.forEach(function (p) { p.classList.toggle('active', match && p.getAttribute('data-tag') === id); });
+            showAll.hidden = !match;
+        }
+        window.addEventListener('hashchange', apply);
+        apply();
+    })();
+</script>

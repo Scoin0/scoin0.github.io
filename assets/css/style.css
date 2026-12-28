@@ -265,3 +265,12 @@ pre code { background: none; padding: 0; color: var(--text); font-size: 0.82rem;
   h2 { font-size: 1.6rem; }
   .sep { margin: 56px 0; }
 }
+
+.prose img, .shot {
+  max-height: 75vh;
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+}

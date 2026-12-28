@@ -1,0 +1,55 @@
+name: Build and deploy site
+
+# Builds your Jekyll site and publishes it whenever you push to main.
+# Before building, it shrinks any big pictures in assets/images, so the live
+# site stays fast. Your original files in the repository are not changed.
+# Needs: Settings -> Pages -> Source set to "GitHub Actions".
+
+# I did not make this, Claude made this -Scoin0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Shrink big pictures (for the published copy only)
+        run: |
+          pip install pillow
+          python tools/shrink-images.py
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
