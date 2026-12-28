@@ -266,11 +266,30 @@ pre code { background: none; padding: 0; color: var(--text); font-size: 0.82rem;
   .sep { margin: 56px 0; }
 }
 
-.prose img, .shot {
-  max-height: 75vh;
-  width: auto;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  object-fit: contain;
-}
+/* Tag links in the date line */
+.kicker a { color: inherit; text-decoration-color: var(--faint); }
+.kicker a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* Tags page */
+.tagbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 8px; }
+.btn-sm { padding: 4px 12px; font-size: 0.85rem; }
+.btn .count { margin-left: 8px; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.btn.active .count { color: var(--on-accent); }
+.tag-section { scroll-margin-top: 90px; }
+.year .count { color: var(--muted); }
+[hidden] { display: none !important; }
+
+/* Tall pictures: cap the height and center */
+.prose img, .shot { max-height: 75vh; width: auto; max-width: 100%; margin-left: auto; margin-right: auto; object-fit: contain; }
+
+/* Code colors (works with Jekyll's built-in highlighter) */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #6f6a8a; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kp, .highlight .kt { color: #c4a7ff; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sx, .highlight .si, .highlight .sa, .highlight .sr { color: #8fe3b4; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: #ffb86b; }
+.highlight .nf, .highlight .fm, .highlight .nx { color: #7cc4ff; }
+.highlight .nc, .highlight .nn, .highlight .ne { color: #7cc4ff; }
+.highlight .nb, .highlight .bp, .highlight .nt { color: #ff8fb8; }
+.highlight .o, .highlight .ow, .highlight .p { color: #b7b2cf; }
+.highlight .nv, .highlight .vi, .highlight .vg { color: #e8e4f5; }
+.highlight .err { color: #ff8f8f; }
