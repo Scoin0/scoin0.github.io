@@ -1,7 +1,7 @@
 ---
 layout: post
 title: It's Been a While
-description: :)
+description: What I've been doing...
 tags: [meta]
 ---
 
