@@ -3,8 +3,40 @@
 
 - name: UsagiBot
   url: https://github.com/Scoin0/UsagiBot
-  year: 2026
-  status: Active
+  year: 2022
+  status: In-Development (Rewriting)
   stack: Java
   description: Usagibot is a Twitch and Bancho IRC bot for Osu!
+  image:
+
+- name: UsagiConnect
+  url: https://github.com/Scoin0/UsagiConnect
+  year: 2025
+  status: Discontinued
+  stack: C#
+  description: A sister project for UsagiBot
+  image:
+
+- name: SherDashed
+  url: https://github.com/Scoin0/SherDashed
+  year: 2025
+  status: Inactive
+  stack: C#
+  description: A personal project for work
+  image:
+
+- name: RedditImageDownloader
+  url: https://github.com/Scoin0/RedditImageDownloader
+  year: 2018
+  status: Discontinued
+  stack: Java
+  description: An image downloader for Reddit
+  image:
+
+- name: Various CanaryMod Plugins
+  url:
+  year: 2014
+  status: Discontinued
+  stack: Java
+  description: Various CanaryMod Plugins that I created back in the day
   image:
